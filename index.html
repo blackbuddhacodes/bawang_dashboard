@@ -235,6 +235,22 @@
       details.handover { border: 1px solid var(--line, #d7ded2); border-radius: 10px; padding: 10px 14px; background: var(--surface, #fff); }
       details.handover summary { cursor: pointer; font-weight: 700; color: var(--brand, #17573c); }
       details.handover summary:hover { text-decoration: underline; }
+    
+      /* v3.1: highlight cards replacing the summary paragraph */
+      .hl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 4px 0 18px; }
+      @media (max-width: 700px) { .hl { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 430px) { .hl { grid-template-columns: 1fr; } }
+      .hl-card { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--brand);
+                 border-radius: 10px; padding: 12px 14px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; }
+      .hl-label { font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+      .hl-value { font-size: 1.32rem; font-weight: 800; color: var(--ink); line-height: 1.15; }
+      .hl-sub { font-size: .83rem; color: var(--ink-soft); }
+      .hl-oolong { border-top-color: var(--oolong); }
+      .hl-tea { border-top-color: var(--tea); }
+      .hl-logi { border-top-color: var(--logi); }
+      .hl-profit { background: var(--brand); border-color: var(--brand); }
+      .hl-profit .hl-label, .hl-profit .hl-sub { color: rgba(255,255,255,.85); }
+      .hl-profit .hl-value { color: #fff; font-size: 1.45rem; }
     </style>
   </head>
   <body>
@@ -265,7 +281,38 @@
         </div>
       </header>
 
-      <p class="summary">Osmanthus Oolong is the top seller at <strong>$1,616,595.50 (43.4% of sales)</strong>, as Ba Wang made <strong>$3,724,189.30</strong> in drink sales from Jan to Oct 2026 &mdash; February was the strongest month at $444,662.30. After tea leaves cost of <strong>$1,862,094.65</strong> and logistics cost of <strong>$931,047.39</strong>, nett profit was <strong>$931,047.26 &mdash; a 25.0% margin</strong>.</p>
+      <section class="hl" aria-label="Key highlights">
+        <div class="hl-card hl-oolong">
+          <span class="hl-label">Top seller</span>
+          <span class="hl-value">$1,616,595.50</span>
+          <span class="hl-sub">Osmanthus Oolong &middot; 43.4% of all sales</span>
+        </div>
+        <div class="hl-card">
+          <span class="hl-label">Total drink sales</span>
+          <span class="hl-value">$3,724,189.30</span>
+          <span class="hl-sub">Jan&ndash;Oct 2026 &middot; 12 outlets</span>
+        </div>
+        <div class="hl-card">
+          <span class="hl-label">Strongest month</span>
+          <span class="hl-value">$444,662.30</span>
+          <span class="hl-sub">February 2026</span>
+        </div>
+        <div class="hl-card hl-tea">
+          <span class="hl-label">Tea leaves cost</span>
+          <span class="hl-value">$1,862,094.65</span>
+          <span class="hl-sub">50% of sales</span>
+        </div>
+        <div class="hl-card hl-logi">
+          <span class="hl-label">Logistics cost</span>
+          <span class="hl-value">$931,047.39</span>
+          <span class="hl-sub">25% of sales</span>
+        </div>
+        <div class="hl-card hl-profit">
+          <span class="hl-label">Nett profit</span>
+          <span class="hl-value">$931,047.26</span>
+          <span class="hl-sub">25.0% margin</span>
+        </div>
+      </section>
 
       <div class="handover" aria-label="Handover status">
         <span class="ho-title">Handover pack</span>
@@ -766,5 +813,6 @@
         });
       })();
     </script>
+      <script src="//code.tidio.co/mupzkogzxfo2on8j1ervgrwwcg6oilta.js" async></script>
   </body>
 </html>
